@@ -1,0 +1,23 @@
+# Backend (Maven)
+target/
+
+# Frontend (Node / Vite)
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IntelliJ
+.idea/
+*.iml
+
+# Claude Code (réglages personnels)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Divers
+*.log
+.DS_Store
