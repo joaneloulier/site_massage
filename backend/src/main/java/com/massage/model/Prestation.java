@@ -16,7 +16,8 @@ public class Prestation {
 	@Column(nullable = false)
 	private String nom;
 
-	@Column(nullable = false)
+	// Par défaut une colonne texte est limitée à 255 caractères
+	@Column(nullable = false, length = 1000)
 	private String description;
 
 	@Column(nullable = false)

@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
 import { getPrestations, type Prestation } from '../api/prestationsApi'
+import massageCorps from '../assets/massage1.jpg'
+import massageTete from '../assets/massage2.jpg'
+
+// Photo de chaque prestation, d'après son id dans data.sql
+const photos: Record<number, string> = {
+  1: massageTete,
+  2: massageCorps,
+}
 
 // 50 → « 50 min », 90 → « 1 h 30 »
 function formatDuree(dureeMinutes: number) {
@@ -10,8 +18,13 @@ function formatDuree(dureeMinutes: number) {
   return `${heures} h ${String(minutes).padStart(2, '0')}`
 }
 
+// 60 → « 60 € », 62.5 → « 62,50 € »
 function formatPrix(prix: number) {
-  return prix.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })
+  return prix.toLocaleString('fr-FR', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: Number.isInteger(prix) ? 0 : 2,
+  })
 }
 
 function Prestations() {
@@ -27,17 +40,28 @@ function Prestations() {
   }, [])
 
   return (
-    <main>
+    <main className="prestations">
       <h1>Prestations</h1>
       {chargement && <p>Chargement…</p>}
       {erreur && <p>Impossible de charger les prestations.</p>}
       {prestations.map((prestation) => (
         <article key={prestation.id}>
-          <h2>{prestation.nom}</h2>
-          <p>{prestation.description}</p>
-          <p>
-            {formatDuree(prestation.dureeMinutes)} – {formatPrix(prestation.prix)}
-          </p>
+          <img src={photos[prestation.id]} alt="" />
+          <div className="contenu">
+            <h2>{prestation.nom}</h2>
+            <p>{prestation.description}</p>
+            {/* dl : liste de paires « intitulé (dt) / valeur (dd) » */}
+            <dl className="infos">
+              <div>
+                <dt>Durée</dt>
+                <dd>{formatDuree(prestation.dureeMinutes)}</dd>
+              </div>
+              <div>
+                <dt>Tarif</dt>
+                <dd>{formatPrix(prestation.prix)}</dd>
+              </div>
+            </dl>
+          </div>
         </article>
       ))}
     </main>

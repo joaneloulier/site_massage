@@ -1,4 +1,199 @@
+/* Couleurs de MG Massage */
+:root {
+  --rouille: #a65626;
+  --texte: #2f2a24;
+  --fond: #e6c07d;
+  --menu: #825b35;
+  --carte: #f5e3c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  background: var(--fond);
+  color: var(--texte);
   font-family: system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+p {
+  margin: 0 0 1.25rem;
+}
+
+h1,
+h2,
+.logo {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-weight: normal;
+  color: var(--rouille);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--texte);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Menu : bandeau marron, logo au-dessus des liens sur téléphone, sur une ligne sur grand écran */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1rem 1.5rem;
+  background: var(--menu);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  color: white;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 2.5rem;
+}
+
+.menu nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu nav a {
+  color: white;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2rem;
+}
+
+/* NavLink ajoute la classe « active » au lien de la page affichée */
+.menu nav a.active {
+  background: var(--fond);
+  color: var(--rouille);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--rouille);
+  outline-offset: 2px;
+}
+
+.menu a:focus-visible {
+  outline-color: white;
+}
+
+/* Accueil */
+.portrait {
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 10rem 10rem 0.5rem 0.5rem;
+}
+
+.signature {
+  font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--rouille);
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--rouille);
+  color: white;
+  text-decoration: none;
+}
+
+/* Prestations */
+.prestations article {
+  margin-bottom: 2.5rem;
+  background: var(--carte);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.prestations article img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.prestations .contenu {
+  padding: 1.5rem;
+}
+
+/* Durée et tarif côte à côte */
+.infos {
+  display: flex;
+  gap: 3rem;
+  margin: 1.5rem 0 0;
+}
+
+.infos dt {
+  font-size: 0.9375rem;
+}
+
+.infos dd {
+  margin: 0;
+  font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.75rem;
+  color: var(--rouille);
+}
+
+/* Contact */
+.contact section {
+  margin-bottom: 2.5rem;
+}
+
+.contact p {
+  margin: 0;
+}
+
+/* Grand écran : la photo à côté du texte */
+@media (min-width: 52rem) {
+  .accueil {
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .portrait {
+    position: sticky;
+    top: 1.5rem;
+  }
 }

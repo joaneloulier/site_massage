@@ -61,9 +61,10 @@ Je vous laisse feuilleter ces quelques pages afin de choisir le soin qui vous co
 Bonne lecture et à bientôt
 
 Prestations texte :
-- Massage crânien, votre mental tourne à 100 à l’heure, vous souffrez de maux de tête ou de tensions cervicales, ce massage du crâne, de la zone cou/cervicales et du visage est fait pour vous. Une pause très recherchée qui viendra apaiser votre mental et soulager les tensions crânienne' 50 min, 60€.
+- Massage crânien, votre mental tourne à 100 à l’heure, vous souffrez de maux de tête ou de tensions cervicales, ce massage du crâne, de la zone cou/cervicales et du visage est fait pour vous. Une pause très recherchée qui viendra apaiser votre mental et soulager les tensions crânienne' .50 min, 60€.
 - Massage corps entier,"UVous recherchez un moment de détente globale, le massage associant la réflexologie plantaire et le massage crânien est fait pour vous. L’action sur les zones réflexes des pieds agit sur l’ensemble du corps relançant les circulations et le massage crânien vous emmène vers une détente extrême.", 1h30, 90€.
-
+- 
+Attention à soigner la présentation des minutes et du prix.
 
 Réservation texte :
 5 Rue des Joncs, Lanta. 0752456932.
@@ -76,7 +77,12 @@ On choisit l'horaire et la date puis on donne son prénom, nom de famille email.
 Délais pour les réservations :
 - de 2 mois avant à 36h avant. Réservation confirmée tout de suite.
 
-Couleurs : #67E3E4, #6DD89B, #CAD45E, #BE822D, #A65626
+Couleurs :
+- Fond des pages : #E6C07D
+- Menu : #825B35, texte en blanc
+- Cartes des prestations : #F5E3C2
+- Titres, boutons et détails : #A65626
+- Texte : #2F2A24
 
 Photos dans frontend/src/assets
 - pour l'accueil : photo_profit
@@ -85,8 +91,6 @@ Photos dans frontend/src/assets
 
 
 ## Étapes
-
-Chaque étape donne quelque chose qui marche. Fais un commit, puis mets à jour « Étape en cours » dans `CLAUDE.md`.
 
 ### 0. Mise en place
 - Créer le dépôt Git avec `CLAUDE.md` et `PLAN.md`.
