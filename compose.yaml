@@ -1,2 +1,14 @@
 services:
-  
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: massage
+      POSTGRES_USER: massage
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:

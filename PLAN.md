@@ -4,7 +4,7 @@
 
 Un client peut découvrir les massages, réserver un créneau et commander un bon cadeau. Ta mère peut voir et gérer ses réservations et ses bons.
 
-**Remis à plus tard :** paiement en ligne, comptes clients, modification des textes depuis l'admin, avis, plusieurs langues.
+Remis à plus tard : Paiement en ligne, comptes clients, modification des textes depuis l'admin, avis, plusieurs langues.
 
 ## Choix techniques
 
@@ -21,6 +21,8 @@ Un client peut découvrir les massages, réserver un créneau et commander un bo
 ## Ce qu'on garde du dépôt annuaire, et ce qui change
 
 **On garde :** les dossiers `backend/` et `frontend/`, les couches controller, service et repository, les DTO, le proxy Vite, `http` et le dossier `api/`.
+
+Lien github de ce répo : https://github.com/apprendreacoder/app-annuaire-telephonique-fullstack/
 
 **On change :**
 
@@ -53,9 +55,15 @@ Chaque étape donne quelque chose qui marche. Fais un commit, puis mets à jour 
 **Fini quand** le backend démarre connecté à PostgreSQL et que la page React s'affiche.
 
 ### 1. Prestations
+- Prestations : nom, description, durée, prix. 
+1. Massage crânien, 'Un massage qui relâchera les tensions et permettra de se vider la tête' 50 min, 60€. 
+2. Massage corps entier,"Un massage qui purifie énergétiquement le corps dans sa globalité.", 1h30, 90€.
 - Entité, repository, service, controller : `GET /api/prestations`.
 - Insérer les vraies prestations avec un fichier `data.sql`. Il faut `spring.sql.init.mode=always` et `spring.jpa.defer-datasource-initialization=true`, et des `INSERT … ON CONFLICT (id) DO NOTHING` pour ne pas créer de doublons à chaque démarrage.
 - Tester avec Postman, puis afficher la liste dans React.
+
+
+
 
 **Fini quand** une prestation passe de la base à l'écran. C'est le trajet complet de l'annuaire, en plus petit.
 
@@ -82,7 +90,7 @@ Chaque étape donne quelque chose qui marche. Fais un commit, puis mets à jour 
 ### 5. Emails
 - Confirmation au client et notification à ta mère à chaque réservation.
 
-**Fini quand** les deux emails arrivent. Si l'envoi échoue, la réservation reste enregistrée.
+Fini quand les deux emails arrivent. Si l'envoi échoue, la réservation reste enregistrée.
 
 ### 6. Bons cadeaux, sans paiement en ligne
 - Page de commande : prestation, acheteur, bénéficiaire.
@@ -103,10 +111,6 @@ Chaque étape donne quelque chose qui marche. Fais un commit, puis mets à jour 
 ### Ensuite, si le besoin est là
 Paiement en ligne des bons, textes et horaires modifiables dans l'admin, rappel avant le rendez-vous.
 
-## À demander à ta mère
-
-**Avant l'étape 1**
-- Ses prestations : nom, description, durée, prix.
 
 **Avant l'étape 2**
 - Textes de présentation, photos, adresse, téléphone, couleurs.
