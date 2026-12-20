@@ -1,0 +1,122 @@
+# Plan de création du site
+
+## Objectif de la première version
+
+Un client peut découvrir les massages, réserver un créneau et commander un bon cadeau. Ta mère peut voir et gérer ses réservations et ses bons.
+
+**Remis à plus tard :** paiement en ligne, comptes clients, modification des textes depuis l'admin, avis, plusieurs langues.
+
+## Choix techniques
+
+| Sujet | Choix | Pourquoi |
+|---|---|---|
+| Base de données | PostgreSQL dès le début, avec Docker | C'est ta feuille de route, et une seule base à configurer au lieu de H2 puis une autre |
+| Langage frontend | TypeScript | Vu en cours ; les erreurs apparaissent avant l'exécution |
+| Services Java | Une classe, sans interface | Il n'y aura qu'une seule implémentation |
+| TanStack Query, React Hook Form | Pas maintenant | `useState` et `useEffect` suffisent pour deux formulaires |
+| React Admin | Pas maintenant | Une page avec deux listes suffit |
+| Flyway | À la mise en ligne | Avant, Hibernate crée les tables (`ddl-auto=update`) |
+| Spring Boot | 4.2 au lieu de 3.3.2 | La 3.3 du tuto n'est plus maintenue |
+
+## Ce qu'on garde du dépôt annuaire, et ce qui change
+
+**On garde :** les dossiers `backend/` et `frontend/`, les couches controller, service et repository, les DTO, le proxy Vite, `http` et le dossier `api/`.
+
+**On change :**
+
+- `pom.xml` va dans `backend/`. Dans l'annuaire il est à la racine, où Maven cherche le code dans `src/main/java` et non dans `backend/src/main/java`.
+- Pas de dossier `service/impl/`, de contrôleur de test, d'export CSV ni de Selenium.
+- L'API renvoie des DTO au lieu des entités, pour ne pas exposer les données des clients.
+
+## Modèle de données
+
+**Prestation** : id, nom, description, dureeMinutes, prix
+
+**Reservation** : id, debut, fin, prestation, nom, email, telephone
+- Une prestation a 0 ou plusieurs réservations.
+- Un créneau bloqué par ta mère (congés, rendez-vous pris par téléphone) est une réservation sans prestation ni client. Pas besoin d'une autre table.
+
+**BonCadeau** (étape 6) : id, code, prestation, nomAcheteur, emailAcheteur, nomBeneficiaire, dateExpiration, statut (`COMMANDE`, `PAYE`, `UTILISE`)
+
+Les horaires d'ouverture sont des constantes dans `ReservationService`. On en fera une table si ta mère doit les changer souvent.
+
+## Étapes
+
+Chaque étape donne quelque chose qui marche. Fais un commit, puis mets à jour « Étape en cours » dans `CLAUDE.md`.
+
+### 0. Mise en place
+- Créer le dépôt Git avec `CLAUDE.md` et `PLAN.md`.
+- Backend sur start.spring.io : Maven, Java 25, Spring Web, Spring Data JPA, PostgreSQL Driver, Validation.
+- Frontend : `npm create vite@latest frontend -- --template react-ts`, puis `npm install react-router axios`.
+- Écrire `compose.yaml` (PostgreSQL), `application.properties` et le proxy Vite.
+
+**Fini quand** le backend démarre connecté à PostgreSQL et que la page React s'affiche.
+
+### 1. Prestations
+- Entité, repository, service, controller : `GET /api/prestations`.
+- Insérer les vraies prestations avec un fichier `data.sql`. Il faut `spring.sql.init.mode=always` et `spring.jpa.defer-datasource-initialization=true`, et des `INSERT … ON CONFLICT (id) DO NOTHING` pour ne pas créer de doublons à chaque démarrage.
+- Tester avec Postman, puis afficher la liste dans React.
+
+**Fini quand** une prestation passe de la base à l'écran. C'est le trajet complet de l'annuaire, en plus petit.
+
+### 2. Site vitrine
+- Pages Accueil, Prestations et Contact, avec un menu commun.
+- Mise en forme pensée d'abord pour le téléphone.
+
+**Fini quand** ta mère a relu les textes et validé le style.
+
+### 3. Réservation
+- `GET /api/creneaux?date=…&prestationId=…` : les heures libres.
+- `POST /api/reservations` : vérifie le créneau, calcule la fin, enregistre. Répond 409 si le créneau est pris.
+- Page Réserver : prestation, date, heure, coordonnées, confirmation.
+- Tests du chevauchement et du calcul des créneaux.
+
+**Fini quand** un créneau réservé n'est plus proposé et qu'une seconde demande est refusée.
+
+### 4. Espace admin
+- Spring Security avec un seul compte, mot de passe en variable d'environnement, sur `/api/admin/**`.
+- Voir les réservations à venir, en annuler une, bloquer un créneau.
+
+**Fini quand** la liste des réservations est inaccessible sans mot de passe.
+
+### 5. Emails
+- Confirmation au client et notification à ta mère à chaque réservation.
+
+**Fini quand** les deux emails arrivent. Si l'envoi échoue, la réservation reste enregistrée.
+
+### 6. Bons cadeaux, sans paiement en ligne
+- Page de commande : prestation, acheteur, bénéficiaire.
+- Ta mère reçoit le paiement comme d'habitude, puis marque le bon « payé » : le code part alors par email.
+- Au rendez-vous, elle le marque « utilisé ».
+
+**Fini quand** un bon fait tout le trajet commandé, payé, utilisé, et ne peut pas servir deux fois.
+
+### 7. Mise en ligne
+- Remplacer `ddl-auto=update` par Flyway, avec `ddl-auto=validate`.
+- Ajouter dans PostgreSQL une contrainte qui interdit les chevauchements. Elle couvre le cas de deux clients qui valident à la même seconde.
+- Servir le site et `/api` sur le même domaine, en HTTPS : pas de CORS à configurer.
+- Mettre en place des sauvegardes de la base.
+- Publier les mentions légales et la politique de confidentialité, et fixer une durée de conservation des données.
+
+**Fini quand** une vraie réservation marche depuis un téléphone et qu'une sauvegarde a été restaurée une fois.
+
+### Ensuite, si le besoin est là
+Paiement en ligne des bons, textes et horaires modifiables dans l'admin, rappel avant le rendez-vous.
+
+## À demander à ta mère
+
+**Avant l'étape 1**
+- Ses prestations : nom, description, durée, prix.
+
+**Avant l'étape 2**
+- Textes de présentation, photos, adresse, téléphone, couleurs.
+
+**Avant l'étape 3**
+- Jours et heures de travail.
+- Temps de pause entre deux clients.
+- Délai minimum pour réserver, et jusqu'à combien de semaines à l'avance.
+- Réservation confirmée tout de suite, ou après son accord ? Le plan suppose tout de suite.
+
+**Avant l'étape 6**
+- Durée de validité d'un bon, et moyens de paiement acceptés.
+- Bon pour une prestation ou pour un montant ? Le plan suppose une prestation.
