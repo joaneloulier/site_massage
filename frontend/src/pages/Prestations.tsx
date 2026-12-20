@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getPrestations, type Prestation } from '../api/prestationsApi'
+import { formatDuree, formatPrix } from '../format'
 import massageCorps from '../assets/massage1.jpg'
 import massageTete from '../assets/massage2.jpg'
 
@@ -7,24 +8,6 @@ import massageTete from '../assets/massage2.jpg'
 const photos: Record<number, string> = {
   1: massageTete,
   2: massageCorps,
-}
-
-// 50 → « 50 min », 90 → « 1 h 30 »
-function formatDuree(dureeMinutes: number) {
-  const heures = Math.floor(dureeMinutes / 60)
-  const minutes = dureeMinutes % 60
-  if (heures === 0) return `${minutes} min`
-  if (minutes === 0) return `${heures} h`
-  return `${heures} h ${String(minutes).padStart(2, '0')}`
-}
-
-// 60 → « 60 € », 62.5 → « 62,50 € »
-function formatPrix(prix: number) {
-  return prix.toLocaleString('fr-FR', {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: Number.isInteger(prix) ? 0 : 2,
-  })
 }
 
 function Prestations() {

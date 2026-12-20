@@ -12,6 +12,7 @@ function Menu() {
         {/* end : « Accueil » n'est actif que sur « / », pas sur toutes les pages */}
         <NavLink to="/" end>Accueil</NavLink>
         <NavLink to="/prestations">Prestations</NavLink>
+        <NavLink to="/reserver">Réserver</NavLink>
         <NavLink to="/contact">Contact</NavLink>
       </nav>
     </header>
