@@ -70,12 +70,14 @@ Réservation texte :
 5 Rue des Joncs, Lanta. 0752456932.
 Liste des 2 massages avec le prix et le temps.
 Heures d'ouverture : 10h - 19h du lundi au samedi.
-On choisit l'horaire et la date puis on donne son prénom, nom de famille email. Et c'est bon.
-
+On choisit l'horaire et la date puis on donne son prénom, nom de famille email. Et on submit.
+Délai entre les rendez-vous : 15 min
 
 
 Délais pour les réservations :
 - de 2 mois avant à 36h avant. Réservation confirmée tout de suite.
+- Un rendez-vous peut commencer toutes les 30 min, et doit être fini à 19h. Pas de pause à midi.
+- 15 min de pause entre deux clients.
 
 Couleurs :
 - Fond des pages : #E6C07D
@@ -157,15 +159,6 @@ Fini quand les deux emails arrivent. Si l'envoi échoue, la réservation reste e
 ### Ensuite, si le besoin est là
 Paiement en ligne des bons, textes et horaires modifiables dans l'admin, rappel avant le rendez-vous.
 
-
-**Avant l'étape 2**
-- Textes de présentation, photos, adresse, téléphone, couleurs.
-
-**Avant l'étape 3**
-- Jours et heures de travail.
-- Temps de pause entre deux clients.
-- Délai minimum pour réserver, et jusqu'à combien de semaines à l'avance.
-- Réservation confirmée tout de suite, ou après son accord ? Le plan suppose tout de suite.
 
 **Avant l'étape 6**
 - Durée de validité d'un bon, et moyens de paiement acceptés.
