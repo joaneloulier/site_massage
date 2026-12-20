@@ -1,5 +1,7 @@
+import Prestations from './pages/Prestations'
+
 function App() {
-  return <h1>Site de massage</h1>
+  return <Prestations />
 }
 
 export default App

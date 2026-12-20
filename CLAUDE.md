@@ -3,7 +3,7 @@
 Site vitrine d'une praticienne de massage, avec réservation en ligne et commande de bons cadeaux.
 C'est aussi un projet d'apprentissage : le code doit rester assez simple pour que son auteur puisse tout expliquer.
 
-Le périmètre et l'ordre des étapes sont dans `PLAN.md`. **Étape en cours : 0.**
+Le périmètre et l'ordre des étapes sont dans `PLAN.md`. **Étape en cours : 1.**
 
 ## Règles de travail
 
