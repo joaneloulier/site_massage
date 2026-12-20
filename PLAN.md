@@ -36,11 +36,53 @@ Lien github de ce répo : https://github.com/apprendreacoder/app-annuaire-teleph
 
 **Reservation** : id, debut, fin, prestation, nom, email, telephone
 - Une prestation a 0 ou plusieurs réservations.
-- Un créneau bloqué par ta mère (congés, rendez-vous pris par téléphone) est une réservation sans prestation ni client. Pas besoin d'une autre table.
+- Un créneau bloqué par ma mère (congés, rendez-vous pris par téléphone) est une réservation sans prestation ni client. Pas besoin d'une autre table.
 
 **BonCadeau** (étape 6) : id, code, prestation, nomAcheteur, emailAcheteur, nomBeneficiaire, dateExpiration, statut (`COMMANDE`, `PAYE`, `UTILISE`)
 
-Les horaires d'ouverture sont des constantes dans `ReservationService`. On en fera une table si ta mère doit les changer souvent.
+Les horaires d'ouverture sont des constantes dans `ReservationService`. 
+
+Voici les textes des pages ainsi que les guidelines à suivre (couleur d.a)
+Page d'Accueil texte
+Bonjour, je m’appelle Géraldine Loulier, mariée et maman de quatre enfants.
+
+Après avoir travaillé plusieurs années pour le Ministère des transports, à la naissance de mon quatrième enfant, je décide de quitter la fonction publique pour me consacrer à ma famille.
+
+Puis une rencontre en 2019, Martine Scalzotto. Elle me propose un massage que je reçois. Ce massage relié au divin, nettoie les mémoires et me rend plus vivante, vibrante. C’est alors que je décide de me former auprès de Martine.
+
+Je crée alors MG Massage en 2020, au départ cela signifiait Massage Géraldine, maintenant ce M signifie Multidimensions. Car au fur et à mesure que je pratiquais, l’énergétique est venu à moi, je ressens, nettoie et reprogramme. Je ne cesse depuis de progresser en lien avec vous et le divin. L’ajout des sons diphoniques, du tambour chamanique et du toucher conscient dans ma pratique m’a ouvert d’autres champs des possibles.
+
+Vous souhaitez vivre et vibrer plus fort, vous rapprocher de votre essence divine, vous êtes au bon endroit.
+
+Chacun a des besoins différents, c’est pourquoi, je vous propose un panel de soins et de massages variés.
+
+Je vous laisse feuilleter ces quelques pages afin de choisir le soin qui vous correspond à ce moment précis.
+
+Bonne lecture et à bientôt
+
+Prestations texte :
+- Massage crânien, votre mental tourne à 100 à l’heure, vous souffrez de maux de tête ou de tensions cervicales, ce massage du crâne, de la zone cou/cervicales et du visage est fait pour vous. Une pause très recherchée qui viendra apaiser votre mental et soulager les tensions crânienne' 50 min, 60€.
+- Massage corps entier,"UVous recherchez un moment de détente globale, le massage associant la réflexologie plantaire et le massage crânien est fait pour vous. L’action sur les zones réflexes des pieds agit sur l’ensemble du corps relançant les circulations et le massage crânien vous emmène vers une détente extrême.", 1h30, 90€.
+
+
+Réservation texte :
+5 Rue des Joncs, Lanta. 0752456932.
+Liste des 2 massages avec le prix et le temps.
+Heures d'ouverture : 10h - 19h du lundi au samedi.
+On choisit l'horaire et la date puis on donne son prénom, nom de famille email. Et c'est bon.
+
+
+
+Délais pour les réservations :
+- de 2 mois avant à 36h avant. Réservation confirmée tout de suite.
+
+Couleurs : #67E3E4, #6DD89B, #CAD45E, #BE822D, #A65626
+
+Photos dans frontend/src/assets
+- pour l'accueil : photo_profit
+- pour les prestations: massage1 massage tout le corps, massage2 massage de la tête.
+- pour toutes les pages en général et l'icône de la page: feuille.png
+
 
 ## Étapes
 
