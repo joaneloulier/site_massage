@@ -62,4 +62,16 @@ public class Reservation {
 		return prestation;
 	}
 
+	public String getNom() {
+		return nom;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public String getTelephone() {
+		return telephone;
+	}
+
 }

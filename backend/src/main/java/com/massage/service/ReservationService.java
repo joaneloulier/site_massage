@@ -1,5 +1,6 @@
 package com.massage.service;
 
+import com.massage.dto.ReservationAdminDTO;
 import com.massage.dto.ReservationDTO;
 import com.massage.dto.ReservationDemandeDTO;
 import com.massage.model.Prestation;
@@ -68,6 +69,12 @@ public class ReservationService {
 				reservation.getDebut(), reservation.getFin());
 	}
 
+	public List<ReservationAdminDTO> findAVenir() {
+		return reservationRepository.findByFinAfterOrderByDebut(maintenant()).stream()
+				.map(ReservationService::toAdminDTO)
+				.toList();
+	}
+
 	// Les heures de début possibles ce jour-là, toutes les 30 minutes
 	static List<LocalTime> creneauxLibres(LocalDate date, int dureeMinutes,
 			List<Reservation> reservations, LocalDateTime maintenant) {
@@ -110,6 +117,13 @@ public class ReservationService {
 
 	private List<Reservation> reservationsDuJour(LocalDate date) {
 		return reservationRepository.findByDebutBetween(date.atStartOfDay(), date.atTime(LocalTime.MAX));
+	}
+
+	// Un créneau bloqué n'a pas de prestation : on évite le NullPointerException
+	private static ReservationAdminDTO toAdminDTO(Reservation r) {
+		String prestation = r.getPrestation() == null ? null : r.getPrestation().getNom();
+		return new ReservationAdminDTO(r.getId(), r.getDebut(), r.getFin(),
+				prestation, r.getNom(), r.getEmail(), r.getTelephone());
 	}
 
 	private LocalDateTime maintenant() {

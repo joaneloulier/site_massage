@@ -133,6 +133,50 @@ Photos dans frontend/src/assets
 - Spring Security avec un seul compte, mot de passe en variable d'environnement, sur `/api/admin/**`.
 - Voir les réservations à venir, en annuler une, bloquer un créneau.
 
+Choix faits : connexion par formulaire avec session (cookie), protection CSRF gardée, annuler = supprimer la ligne, un blocage a un début et une fin et peut couvrir plusieurs jours, page `/admin` absente du menu.
+
+Étapes intermédiaires, chacune vérifiable avant de passer à la suivante :
+
+**4.1 Liste des réservations à venir**
+- `ReservationAdminDTO` (id, debut, fin, prestation, nom, email, telephone : null pour un blocage).
+- `findByFinAfterOrderByDebut(maintenant)` et `GET /api/admin/reservations`, encore sans sécurité.
+
+*Fini quand* curl renvoie la liste avec les coordonnées des clients : c'est justement ce qui ne doit pas rester public. Sans risque tant que le site tourne seulement en local.
+
+**4.2 Fermer `/api/admin/**`**
+- Ajouter `spring-boot-starter-security` (et `spring-boot-starter-security-test` pour les tests).
+- `ADMIN_USER` et `ADMIN_PASSWORD` dans `.env` et `.env.example`, lus par `spring.security.user.name` / `spring.security.user.password`.
+- `SecurityConfig` : `/api/admin/**` demande d'être connecté, tout le reste est public ; pas connecté → 401 (pas de redirection).
+- Tests MockMvc : `GET /api/admin/reservations` sans connexion → 401 ; connectée (`@WithMockUser`) → 200.
+
+*Fini quand* le même curl qu'en 4.1 répond 401, et que les pages publiques et la réservation marchent toujours.
+
+**4.3 Se connecter et se déconnecter**
+- `POST /api/login` (username, password) : 204 si bon, 401 sinon. `POST /api/logout` : 204.
+- CSRF avec `csrf.spa()` : jeton dans le cookie `XSRF-TOKEN`, renvoyé par Axios dans l'en-tête `X-XSRF-TOKEN`.
+
+*Fini quand*, avec curl : mauvais mot de passe → 401, bon → 204 puis la liste revient, POST sans jeton → 403, après déconnexion → 401.
+
+**4.4 Page `/admin`**
+- `api/adminApi.ts` : login, logout, liste.
+- Formulaire de connexion, puis liste ; un 401 (session expirée) ramène au formulaire.
+
+*Fini quand* on se connecte depuis le téléphone, que la session survit à un rechargement, et que « Se déconnecter » ramène au formulaire.
+
+**4.5 Annuler une réservation**
+- `DELETE /api/admin/reservations/{id}` : 204, 404 si inconnue.
+- Bouton « Annuler » avec confirmation.
+
+*Fini quand* le créneau annulé est de nouveau proposé sur la page Réserver.
+
+**4.6 Bloquer un créneau**
+- Remplacer `findByDebutBetween` par `findByDebutBeforeAndFinAfter` : trouve aussi un blocage commencé un jour précédent (semaine de congés).
+- `BlocageDTO` (debut, fin) et `POST /api/admin/blocages` : enregistre une réservation sans prestation ni client. Ni horaires d'ouverture ni délais ; 400 si la fin n'est pas après le début, 409 si ça chevauche une réservation (pause de 15 min comprise).
+- Tests : blocage sur une réservation refusé ; blocage un dimanche, sur deux jours, accepté.
+- Formulaire début / fin dans la page admin.
+
+*Fini quand* une semaine bloquée n'est plus proposée aux clients et qu'un blocage sur un rendez-vous existant est refusé.
+
 **Fini quand** la liste des réservations est inaccessible sans mot de passe.
 
 ### 5. Emails
