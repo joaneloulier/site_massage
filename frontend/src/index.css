@@ -139,29 +139,23 @@ input:focus-visible {
   text-decoration: none;
 }
 
-/* Prestations */
-.prestations article {
-  margin-bottom: 2.5rem;
-  background: var(--carte);
-  border-radius: 1rem;
-  overflow: hidden;
+/* Prestations : une colonne par prestation, l'une sous l'autre sur téléphone */
+.colonnes {
+  display: grid;
+  gap: 3rem;
 }
 
 .prestations article img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  margin-bottom: 1.25rem;
+  border-radius: 0.5rem;
 }
 
-.prestations .contenu {
-  padding: 1.5rem;
-}
-
-/* Durée et tarif côte à côte */
+/* Durée puis tarif, chacun sous son intitulé */
 .infos {
-  display: flex;
-  gap: 3rem;
-  margin: 1.5rem 0 0;
+  margin: 0;
 }
 
 .infos dt {
@@ -169,7 +163,7 @@ input:focus-visible {
 }
 
 .infos dd {
-  margin: 0;
+  margin: 0 0 0.75rem;
   font-family: 'Palatino Linotype', Palatino, Georgia, serif;
   font-size: 1.75rem;
   color: var(--rouille);
@@ -279,8 +273,16 @@ input:focus-visible {
   font-weight: 600;
 }
 
-/* Grand écran : la photo à côté du texte */
+/* Grand écran : la photo à côté du texte, les deux prestations côte à côte */
 @media (min-width: 52rem) {
+  .prestations {
+    max-width: 64rem;
+  }
+
+  .colonnes {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .accueil {
     max-width: 64rem;
     display: grid;

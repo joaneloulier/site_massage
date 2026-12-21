@@ -27,26 +27,23 @@ function Prestations() {
       <h1>Prestations</h1>
       {chargement && <p>Chargement…</p>}
       {erreur && <p>Impossible de charger les prestations.</p>}
-      {prestations.map((prestation) => (
-        <article key={prestation.id}>
-          <img src={photos[prestation.id]} alt="" />
-          <div className="contenu">
+      {/* Une colonne par prestation : photo, nom, description, durée et tarif les uns sous les autres */}
+      <div className="colonnes">
+        {prestations.map((prestation) => (
+          <article key={prestation.id}>
+            <img src={photos[prestation.id]} alt="" />
             <h2>{prestation.nom}</h2>
             <p>{prestation.description}</p>
             {/* dl : liste de paires « intitulé (dt) / valeur (dd) » */}
             <dl className="infos">
-              <div>
-                <dt>Durée</dt>
-                <dd>{formatDuree(prestation.dureeMinutes)}</dd>
-              </div>
-              <div>
-                <dt>Tarif</dt>
-                <dd>{formatPrix(prestation.prix)}</dd>
-              </div>
+              <dt>Durée</dt>
+              <dd>{formatDuree(prestation.dureeMinutes)}</dd>
+              <dt>Tarif</dt>
+              <dd>{formatPrix(prestation.prix)}</dd>
             </dl>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </main>
   )
 }

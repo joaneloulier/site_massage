@@ -137,25 +137,24 @@ Choix faits : connexion par formulaire avec session (cookie), protection CSRF ga
 
 Étapes intermédiaires, chacune vérifiable avant de passer à la suivante :
 
-**4.1 Liste des réservations à venir**
+**4.1 Liste des réservations à venir** (fait)
 - `ReservationAdminDTO` (id, debut, fin, prestation, nom, email, telephone : null pour un blocage).
 - `findByFinAfterOrderByDebut(maintenant)` et `GET /api/admin/reservations`, encore sans sécurité.
 
-*Fini quand* curl renvoie la liste avec les coordonnées des clients : c'est justement ce qui ne doit pas rester public. Sans risque tant que le site tourne seulement en local.
-
-**4.2 Fermer `/api/admin/**`**
+**4.2. Mettre spring security pour sécuriser la page admin**
 - Ajouter `spring-boot-starter-security` (et `spring-boot-starter-security-test` pour les tests).
 - `ADMIN_USER` et `ADMIN_PASSWORD` dans `.env` et `.env.example`, lus par `spring.security.user.name` / `spring.security.user.password`.
 - `SecurityConfig` : `/api/admin/**` demande d'être connecté, tout le reste est public ; pas connecté → 401 (pas de redirection).
+- CSRF avec `csrf.spa()` : jeton dans le cookie `XSRF-TOKEN`, renvoyé par Axios dans l'en-tête `X-XSRF-TOKEN`. Nécessaire dès cette étape : Spring Security active CSRF par défaut et refuserait sinon le `POST /api/reservations` public.
 - Tests MockMvc : `GET /api/admin/reservations` sans connexion → 401 ; connectée (`@WithMockUser`) → 200.
+
 
 *Fini quand* le même curl qu'en 4.1 répond 401, et que les pages publiques et la réservation marchent toujours.
 
 **4.3 Se connecter et se déconnecter**
 - `POST /api/login` (username, password) : 204 si bon, 401 sinon. `POST /api/logout` : 204.
-- CSRF avec `csrf.spa()` : jeton dans le cookie `XSRF-TOKEN`, renvoyé par Axios dans l'en-tête `X-XSRF-TOKEN`.
 
-*Fini quand*, avec curl : mauvais mot de passe → 401, bon → 204 puis la liste revient, POST sans jeton → 403, après déconnexion → 401.
+*Fini quand*, avec curl : mauvais mot de passe → 401, bon → 204 puis la liste revient, après déconnexion → 401.
 
 **4.4 Page `/admin`**
 - `api/adminApi.ts` : login, logout, liste.
