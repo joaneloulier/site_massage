@@ -14,17 +14,18 @@ Dont j'ai réalisé le tutoriel en préparation, pré-projet de cet autre projet
 - Liste des réservations à venir (à l'URL /api/admin/reservations) : à protéger
   impérativement par un mot de passe (je n'ai pas eu le temps de le faire).
 
-  Fonctionnalités prévues, en cours de développement :
-  - Espace admin protégé
-  - Emails de confirmation
-  - Bons cadeaux
-  - Mise en ligne du site.
+Fonctionnalités prévues, en cours de développement :
+- Espace admin protégé
+- Emails de confirmation
+- Bons cadeaux
+- Mise en ligne du site.
 
 ## Etapes de réalisation du site
 Toutes présentes dans PLAN.md.
 
 ## Stack utilisée 
 Pour le frontend : React, TypeScript, Vite, React Router, Axios.
+
 Pour le backend : Java 25, Spring Boot, Maven, Spring Data JPA, Validation.
 Base de données : PostgreSQL 18, lancée avec Docker.
 
