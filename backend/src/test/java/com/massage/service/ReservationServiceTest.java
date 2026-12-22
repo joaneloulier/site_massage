@@ -81,6 +81,12 @@ class ReservationServiceTest {
 	}
 
 	@Test
+	void massageFinissantApresMinuit_refuse() {
+		assertThat(ReservationService.estLibre(MERCREDI.atTime(23, 30), 50, List.of(), MAINTENANT)).isFalse();
+		assertThat(ReservationService.estLibre(MERCREDI.atTime(23, 0), 90, List.of(), MAINTENANT)).isFalse();
+	}
+
+	@Test
 	void chevauchement_tientCompteDeLaPause() {
 		Reservation existante = reservation(MERCREDI.atTime(10, 0), 50); // fin 10 h 50, pause jusqu'à 11 h 05
 

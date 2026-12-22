@@ -1,0 +1,410 @@
+{
+  "info": {
+    "name": "API Massage",
+    "description": "À lancer en entier et dans l'ordre. Chaque passage crée une réservation « Test Postman ».",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Calcule un mercredi (dans 7 à 13 jours) et le dimanche qui suit, au format 2027-01-15",
+          "const format = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');",
+          "const jour = new Date();",
+          "jour.setDate(jour.getDate() + 7);",
+          "while (jour.getDay() !== 3) jour.setDate(jour.getDate() + 1);",
+          "pm.collectionVariables.set('date', format(jour));",
+          "jour.setDate(jour.getDate() + 4);",
+          "pm.collectionVariables.set('dimanche', format(jour));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Prestations",
+      "item": [
+        {
+          "name": "Liste des prestations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Les 2 massages, avec durée et prix', () => {",
+                  "    const liste = pm.response.json();",
+                  "    pm.expect(liste.map(p => p.dureeMinutes)).to.eql([50, 90]);",
+                  "    pm.expect(liste.map(p => p.prix)).to.eql([60, 90]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/prestations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Créneaux",
+      "item": [
+        {
+          "name": "Créneaux libres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+                  "const creneaux = pm.response.json();",
+                  "pm.test('Au moins une heure libre', () => pm.expect(creneaux).to.not.be.empty);",
+                  "// Gardée pour la réservation du dossier 3",
+                  "pm.collectionVariables.set('heure', creneaux[0]);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/creneaux?date={{date}}&prestationId=1"
+          }
+        },
+        {
+          "name": "Dimanche : fermé",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Aucun créneau', () => pm.expect(pm.response.json()).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/creneaux?date={{dimanche}}&prestationId=1"
+          }
+        },
+        {
+          "name": "Prestation inconnue",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/creneaux?date={{date}}&prestationId=999"
+          }
+        },
+        {
+          "name": "Date invalide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/creneaux?date=abc&prestationId=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Réservation",
+      "item": [
+        {
+          "name": "Réserver",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 201', () => pm.response.to.have.status(201));",
+                  "const reservation = pm.response.json();",
+                  "pm.test('Fin calculée : 50 min après le début', () => {",
+                  "    pm.expect(new Date(reservation.fin) - new Date(reservation.debut)).to.eql(50 * 60 * 1000);",
+                  "});",
+                  "pm.test('Aucune coordonnée du client dans la réponse', () => {",
+                  "    pm.expect(reservation).to.have.all.keys('id', 'prestation', 'debut', 'fin');",
+                  "});",
+                  "pm.collectionVariables.set('reservationId', reservation.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prestationId\": 1,\n  \"debut\": \"{{date}}T{{heure}}\",\n  \"nom\": \"Test Postman\",\n  \"email\": \"test@exemple.fr\",\n  \"telephone\": \"0600000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Même créneau une seconde fois",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prestationId\": 1,\n  \"debut\": \"{{date}}T{{heure}}\",\n  \"nom\": \"Test Postman\",\n  \"email\": \"test@exemple.fr\",\n  \"telephone\": \"0600000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Le créneau réservé n'est plus proposé",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Heure absente de la liste', () => {",
+                  "    pm.expect(pm.response.json()).to.not.include(pm.collectionVariables.get('heure'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/creneaux?date={{date}}&prestationId=1"
+          }
+        },
+        {
+          "name": "Dimanche",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prestationId\": 1,\n  \"debut\": \"{{dimanche}}T11:00:00\",\n  \"nom\": \"Test Postman\",\n  \"email\": \"test@exemple.fr\",\n  \"telephone\": \"0600000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "En pleine nuit (23 h 30)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prestationId\": 1,\n  \"debut\": \"{{date}}T23:30:00\",\n  \"nom\": \"Test Postman\",\n  \"email\": \"test@exemple.fr\",\n  \"telephone\": \"0600000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Email invalide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prestationId\": 1,\n  \"debut\": \"{{date}}T{{heure}}\",\n  \"nom\": \"Test Postman\",\n  \"email\": \"pas-un-email\",\n  \"telephone\": \"0600000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Nom vide",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prestationId\": 1,\n  \"debut\": \"{{date}}T{{heure}}\",\n  \"nom\": \" \",\n  \"email\": \"test@exemple.fr\",\n  \"telephone\": \"0600000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Admin",
+      "item": [
+        {
+          "name": "Réservations à venir",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// À l'étape 4.2, cette requête sans connexion devra répondre 401",
+                  "pm.test('Statut 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contient la réservation du dossier 3', () => {",
+                  "    const ids = pm.response.json().map(r => r.id);",
+                  "    pm.expect(ids).to.include(pm.collectionVariables.get('reservationId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/admin/reservations"
+          }
+        }
+      ]
+    }
+  ]
+}

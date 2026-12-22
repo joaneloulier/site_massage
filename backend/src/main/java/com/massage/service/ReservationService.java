@@ -94,7 +94,8 @@ public class ReservationService {
 
 		boolean ouvert = debut.getDayOfWeek() != DayOfWeek.SUNDAY
 				&& !heure.isBefore(OUVERTURE)
-				&& !fin.toLocalTime().isAfter(FERMETURE)
+				// Date et heure : 0 h 20 le lendemain est bien après 19 h
+				&& !fin.isAfter(debut.toLocalDate().atTime(FERMETURE))
 				&& heure.toSecondOfDay() % PAS.toSeconds() == 0;
 		boolean dansLesDelais = !debut.isBefore(maintenant.plus(DELAI_MINIMUM))
 				&& !debut.isAfter(maintenant.plus(DELAI_MAXIMUM));
