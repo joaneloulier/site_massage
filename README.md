@@ -1,4 +1,4 @@
-# Présentation brève du projet
+# Site de réservation de massage
 Création d'un site de massage dans le cadre d'un projet scolaire.
 J'ai utilisé Springboot et React et ai fait un site en avec Claude et les skills 
 frontend-design et java-spring boot. Pour la base de données j'ai utilisé du Postgresql.
