@@ -2,7 +2,7 @@
 
 ## Objectif de la première version
 
-Un client peut découvrir les massages, réserver un créneau et commander un bon cadeau. Ta mère peut voir et gérer ses réservations et ses bons.
+Un client peut découvrir les massages, réserver un créneau et commander un bon cadeau. La masseuse peut voir et gérer ses réservations et ses bons.
 
 Remis à plus tard : Paiement en ligne, comptes clients, modification des textes depuis l'admin, avis, plusieurs langues.
 
@@ -18,13 +18,13 @@ Remis à plus tard : Paiement en ligne, comptes clients, modification des textes
 | Flyway | À la mise en ligne | Avant, Hibernate crée les tables (`ddl-auto=update`) |
 | Spring Boot | 4.2 au lieu de 3.3.2 | La 3.3 du tuto n'est plus maintenue |
 
-## Ce qu'on garde du dépôt annuaire, et ce qui change
+## Par rapport au répo annuaire, ce qui est gardé et changé
 
-**On garde :** les dossiers `backend/` et `frontend/`, les couches controller, service et repository, les DTO, le proxy Vite, `http` et le dossier `api/`.
+On garde : les dossiers `backend/` et `frontend/`, les couches controller, service et repository, les DTO, le proxy Vite, `http` et le dossier `api/`.
 
 Lien github de ce répo : https://github.com/apprendreacoder/app-annuaire-telephonique-fullstack/
 
-**On change :**
+On change :
 
 - `pom.xml` va dans `backend/`. Dans l'annuaire il est à la racine, où Maven cherche le code dans `src/main/java` et non dans `backend/src/main/java`.
 - Pas de dossier `service/impl/`, de contrôleur de test, d'export CSV ni de Selenium.
@@ -42,7 +42,8 @@ Lien github de ce répo : https://github.com/apprendreacoder/app-annuaire-teleph
 
 Les horaires d'ouverture sont des constantes dans `ReservationService`. 
 
-Voici les textes des pages ainsi que les guidelines à suivre (couleur d.a)
+Voici les textes des pages ainsi que les guidelines à suivre (couleur d.a) :
+
 Page d'Accueil texte
 Bonjour, je m’appelle Géraldine Loulier, mariée et maman de quatre enfants.
 
@@ -63,7 +64,7 @@ Bonne lecture et à bientôt
 Prestations texte :
 - Massage crânien, votre mental tourne à 100 à l’heure, vous souffrez de maux de tête ou de tensions cervicales, ce massage du crâne, de la zone cou/cervicales et du visage est fait pour vous. Une pause très recherchée qui viendra apaiser votre mental et soulager les tensions crânienne' .50 min, 60€.
 - Massage corps entier,"UVous recherchez un moment de détente globale, le massage associant la réflexologie plantaire et le massage crânien est fait pour vous. L’action sur les zones réflexes des pieds agit sur l’ensemble du corps relançant les circulations et le massage crânien vous emmène vers une détente extrême.", 1h30, 90€.
-- 
+
 Attention à soigner la présentation des minutes et du prix.
 
 Réservation texte :
@@ -87,7 +88,7 @@ Couleurs :
 - Texte : #2F2A24
 
 Photos dans frontend/src/assets
-- pour l'accueil : photo_profit
+- pour l'accueil : photo_profil
 - pour les prestations: massage1 massage tout le corps, massage2 massage de la tête.
 - pour toutes les pages en général et l'icône de la page: feuille.png
 
@@ -100,7 +101,7 @@ Photos dans frontend/src/assets
 - Frontend : `npm create vite@latest frontend -- --template react-ts`, puis `npm install react-router axios`.
 - Écrire `compose.yaml` (PostgreSQL), `application.properties` et le proxy Vite.
 
-**Fini quand** le backend démarre connecté à PostgreSQL et que la page React s'affiche.
+Fini quand le backend démarre connecté à PostgreSQL et que la page React s'affiche.
 
 ### 1. Prestations
 - Prestations : nom, description, durée, prix. 
@@ -119,15 +120,12 @@ Photos dans frontend/src/assets
 - Pages Accueil, Prestations et Contact, avec un menu commun.
 - Mise en forme pensée d'abord pour le téléphone.
 
-**Fini quand** ta mère a relu les textes et validé le style.
 
 ### 3. Réservation
 - `GET /api/creneaux?date=…&prestationId=…` : les heures libres.
 - `POST /api/reservations` : vérifie le créneau, calcule la fin, enregistre. Répond 409 si le créneau est pris.
 - Page Réserver : prestation, date, heure, coordonnées, confirmation.
 - Tests du chevauchement et du calcul des créneaux.
-
-**Fini quand** un créneau réservé n'est plus proposé et qu'une seconde demande est refusée.
 
 ### 4. Espace admin
 - Spring Security avec un seul compte, mot de passe en variable d'environnement, sur `/api/admin/**`.
@@ -149,24 +147,19 @@ Choix faits : connexion par formulaire avec session (cookie), protection CSRF ga
 - Tests MockMvc : `GET /api/admin/reservations` sans connexion → 401 ; connectée (`@WithMockUser`) → 200.
 
 
-*Fini quand* le même curl qu'en 4.1 répond 401, et que les pages publiques et la réservation marchent toujours.
-
 **4.3 Se connecter et se déconnecter**
 - `POST /api/login` (username, password) : 204 si bon, 401 sinon. `POST /api/logout` : 204.
 
-*Fini quand*, avec curl : mauvais mot de passe → 401, bon → 204 puis la liste revient, après déconnexion → 401.
 
 **4.4 Page `/admin`**
 - `api/adminApi.ts` : login, logout, liste.
 - Formulaire de connexion, puis liste ; un 401 (session expirée) ramène au formulaire.
 
-*Fini quand* on se connecte depuis le téléphone, que la session survit à un rechargement, et que « Se déconnecter » ramène au formulaire.
 
 **4.5 Annuler une réservation**
 - `DELETE /api/admin/reservations/{id}` : 204, 404 si inconnue.
 - Bouton « Annuler » avec confirmation.
 
-*Fini quand* le créneau annulé est de nouveau proposé sur la page Réserver.
 
 **4.6 Bloquer un créneau**
 - Remplacer `findByDebutBetween` par `findByDebutBeforeAndFinAfter` : trouve aussi un blocage commencé un jour précédent (semaine de congés).
@@ -174,21 +167,15 @@ Choix faits : connexion par formulaire avec session (cookie), protection CSRF ga
 - Tests : blocage sur une réservation refusé ; blocage un dimanche, sur deux jours, accepté.
 - Formulaire début / fin dans la page admin.
 
-*Fini quand* une semaine bloquée n'est plus proposée aux clients et qu'un blocage sur un rendez-vous existant est refusé.
-
-**Fini quand** la liste des réservations est inaccessible sans mot de passe.
-
 ### 5. Emails
 - Confirmation au client et notification à ta mère à chaque réservation.
 
-Fini quand les deux emails arrivent. Si l'envoi échoue, la réservation reste enregistrée.
 
 ### 6. Bons cadeaux, sans paiement en ligne
 - Page de commande : prestation, acheteur, bénéficiaire.
 - Ta mère reçoit le paiement comme d'habitude, puis marque le bon « payé » : le code part alors par email.
 - Au rendez-vous, elle le marque « utilisé ».
 
-**Fini quand** un bon fait tout le trajet commandé, payé, utilisé, et ne peut pas servir deux fois.
 
 ### 7. Mise en ligne
 - Remplacer `ddl-auto=update` par Flyway, avec `ddl-auto=validate`.
@@ -197,7 +184,6 @@ Fini quand les deux emails arrivent. Si l'envoi échoue, la réservation reste e
 - Mettre en place des sauvegardes de la base.
 - Publier les mentions légales et la politique de confidentialité, et fixer une durée de conservation des données.
 
-**Fini quand** une vraie réservation marche depuis un téléphone et qu'une sauvegarde a été restaurée une fois.
 
 ### Ensuite, si le besoin est là
 Paiement en ligne des bons, textes et horaires modifiables dans l'admin, rappel avant le rendez-vous.
