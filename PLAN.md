@@ -13,14 +13,14 @@ Remis à plus tard : Paiement en ligne, comptes clients, modification des textes
 | Base de données | PostgreSQL dès le début, avec Docker | C'est ta feuille de route, et une seule base à configurer au lieu de H2 puis une autre |
 | Langage frontend | TypeScript | Vu en cours ; les erreurs apparaissent avant l'exécution |
 | Services Java | Une classe, sans interface | Il n'y aura qu'une seule implémentation |
-| TanStack Query, React Hook Form | Pas maintenant | `useState` et `useEffect` suffisent pour deux formulaires |
-| React Admin | Pas maintenant | Une page avec deux listes suffit |
+| Framework frontend | Angular, à la place de React | Le site a d'abord été écrit en React, puis migré (dossier `frontend-ng/`) |
+| Bibliothèque d'état, de formulaire ou d'admin | Pas maintenant | Les signaux et `FormsModule` suffisent pour deux formulaires et une page avec deux listes |
 | Flyway | À la mise en ligne | Avant, Hibernate crée les tables (`ddl-auto=update`) |
 | Spring Boot | 4.2 au lieu de 3.3.2 | La 3.3 du tuto n'est plus maintenue |
 
 ## Par rapport au répo annuaire, ce qui est gardé et changé
 
-On garde : les dossiers `backend/` et `frontend/`, les couches controller, service et repository, les DTO, le proxy Vite, `http` et le dossier `api/`.
+On garde : le dossier `backend/` et un dossier frontend séparé (`frontend-ng/`), les couches controller, service et repository, les DTO, le proxy vers l'API et le dossier `api/`.
 
 Lien github de ce répo : https://github.com/apprendreacoder/app-annuaire-telephonique-fullstack/
 
@@ -87,7 +87,7 @@ Couleurs :
 - Titres, boutons et détails : #A65626
 - Texte : #2F2A24
 
-Photos dans frontend/src/assets
+Photos dans frontend-ng/public
 - pour l'accueil : photo_profil
 - pour les prestations: massage1 massage tout le corps, massage2 massage de la tête.
 - pour toutes les pages en général et l'icône de la page: feuille.png
@@ -98,10 +98,10 @@ Photos dans frontend/src/assets
 ### 0. Mise en place
 - Créer le dépôt Git avec `CLAUDE.md` et `PLAN.md`.
 - Backend sur start.spring.io : Maven, Java 25, Spring Web, Spring Data JPA, PostgreSQL Driver, Validation.
-- Frontend : `npm create vite@latest frontend -- --template react-ts`, puis `npm install react-router axios`.
-- Écrire `compose.yaml` (PostgreSQL), `application.properties` et le proxy Vite.
+- Frontend : projet Angular dans `frontend-ng/`, créé avec Angular CLI.
+- Écrire `compose.yaml` (PostgreSQL), `application.properties` et le proxy Angular (`proxy.conf.json`).
 
-Fini quand le backend démarre connecté à PostgreSQL et que la page React s'affiche.
+Fini quand le backend démarre connecté à PostgreSQL et que la page Angular s'affiche.
 
 ### 1. Prestations
 - Prestations : nom, description, durée, prix. 
@@ -109,7 +109,7 @@ Fini quand le backend démarre connecté à PostgreSQL et que la page React s'af
 2. Massage corps entier,"Un massage qui purifie énergétiquement le corps dans sa globalité.", 1h30, 90€.
 - Entité, repository, service, controller : `GET /api/prestations`.
 - Insérer les vraies prestations avec un fichier `data.sql`. Il faut `spring.sql.init.mode=always` et `spring.jpa.defer-datasource-initialization=true`, et des `INSERT … ON CONFLICT (id) DO NOTHING` pour ne pas créer de doublons à chaque démarrage.
-- Tester avec Postman, puis afficher la liste dans React.
+- Tester avec Postman, puis afficher la liste dans Angular.
 
 
 
@@ -143,7 +143,7 @@ Choix faits : connexion par formulaire avec session (cookie), protection CSRF ga
 - Ajouter `spring-boot-starter-security` (et `spring-boot-starter-security-test` pour les tests).
 - `ADMIN_USER` et `ADMIN_PASSWORD` dans `.env` et `.env.example`, lus par `spring.security.user.name` / `spring.security.user.password`.
 - `SecurityConfig` : `/api/admin/**` demande d'être connecté, tout le reste est public ; pas connecté → 401 (pas de redirection).
-- CSRF avec `csrf.spa()` : jeton dans le cookie `XSRF-TOKEN`, renvoyé par Axios dans l'en-tête `X-XSRF-TOKEN`. Nécessaire dès cette étape : Spring Security active CSRF par défaut et refuserait sinon le `POST /api/reservations` public.
+- CSRF avec `csrf.spa()` : jeton dans le cookie `XSRF-TOKEN`, renvoyé par le `HttpClient` d'Angular dans l'en-tête `X-XSRF-TOKEN`. Nécessaire dès cette étape : Spring Security active CSRF par défaut et refuserait sinon le `POST /api/reservations` public.
 - Tests MockMvc : `GET /api/admin/reservations` sans connexion → 401 ; connectée (`@WithMockUser`) → 200.
 
 
@@ -152,7 +152,7 @@ Choix faits : connexion par formulaire avec session (cookie), protection CSRF ga
 
 
 **4.4 Page `/admin`**
-- `api/adminApi.ts` : login, logout, liste.
+- `api/admin-api.ts` : login, logout, liste.
 - Formulaire de connexion, puis liste ; un 401 (session expirée) ramène au formulaire.
 
 

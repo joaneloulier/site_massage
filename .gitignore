@@ -1,7 +1,7 @@
 # Backend (Maven)
 target/
 
-# Frontend (Node / Vite / Angular)
+# Frontend (Node / Angular)
 node_modules/
 dist/
 .angular/
@@ -15,7 +15,7 @@ dist/
 .idea/
 *.iml
 
-# VS Code (frontend-ng/ et frontend/ ont leurs propres règles)
+# VS Code (frontend-ng/ a ses propres règles)
 /.vscode/
 
 # Claude Code (réglages personnels)
