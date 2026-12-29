@@ -1,1 +1,116 @@
-<p>reserver works!</p>
+<main class="reserver">
+  @if (confirmation(); as c) {
+    <h1>Rendez-vous confirmé</h1>
+    <p>{{ c.prestation }}, le {{ formatDate(c.debut) }} à {{ formatHeure(c.debut.slice(11)) }}.</p>
+    <p>
+      5 Rue des Joncs, Lanta. Pour toute question :
+      <a href="tel:+33752456932">07 52 45 69 32</a>.
+    </p>
+  } @else {
+    <h1>Réserver</h1>
+    <p>
+      Au 5 Rue des Joncs, à Lanta, du lundi au samedi de 10 h à 19 h. Pour toute question :
+      <a href="tel:+33752456932">07 52 45 69 32</a>.
+    </p>
+
+    <form ngNativeValidate (ngSubmit)="envoyer()">
+      <!-- 1. Prestation -->
+      @if (prestations.hasValue()) {
+        <fieldset>
+          <legend>Prestation</legend>
+          @for (prestation of prestations.value(); track prestation.id) {
+            <label class="choix">
+              <input
+                type="radio"
+                name="prestation"
+                [value]="prestation.id"
+                [(ngModel)]="prestationId"
+              />
+              <span>{{ prestation.nom }}</span>
+              <span>
+                {{ formatDuree(prestation.dureeMinutes) }}, {{ formatPrix(prestation.prix) }}
+              </span>
+            </label>
+          }
+        </fieldset>
+      } @else if (prestations.error()) {
+        <p class="erreur" role="alert">
+          Impossible de charger les prestations. Rechargez la page.
+        </p>
+      } @else {
+        <p>Chargement…</p>
+      }
+
+      <!-- 2. Date -->
+      @if (prestationId() !== null) {
+        <fieldset>
+          <legend>Date</legend>
+          <input
+            type="date"
+            name="date"
+            [(ngModel)]="date"
+            [min]="dateMin"
+            [max]="dateMax"
+            aria-label="Date du rendez-vous"
+          />
+        </fieldset>
+      }
+
+      <!-- 3. Heure -->
+      @if (creneaux.hasValue()) {
+        <fieldset>
+          <legend>Heure</legend>
+          <div class="heures">
+            @for (creneau of creneaux.value(); track creneau) {
+              <button
+                type="button"
+                [class.choisie]="creneau === heure()"
+                [attr.aria-pressed]="creneau === heure()"
+                (click)="choisirHeure(creneau)"
+              >
+                {{ formatHeure(creneau) }}
+              </button>
+            }
+          </div>
+          @if (creneaux.value().length === 0) {
+            <p>Aucun horaire libre ce jour-là. Choisissez une autre date.</p>
+          }
+        </fieldset>
+      } @else if (creneaux.error()) {
+        <p class="erreur" role="alert">Impossible de charger les horaires. Rechargez la page.</p>
+      } @else if (creneaux.isLoading()) {
+        <p>Chargement des horaires…</p>
+      }
+
+      <!-- 4. Coordonnées -->
+      @if (heure(); as h) {
+        <fieldset>
+          <legend>Vos coordonnées</legend>
+          <label>
+            Prénom et nom
+            <input name="nom" [(ngModel)]="nom" autocomplete="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" [(ngModel)]="email" autocomplete="email" required />
+          </label>
+          <label>
+            Téléphone
+            <input type="tel" name="telephone" [(ngModel)]="telephone" autocomplete="tel" required />
+          </label>
+          <button type="submit" class="bouton" [disabled]="envoi()">
+            @if (envoi()) {
+              Réservation…
+            } @else {
+              Réserver le {{ formatDate(date() + 'T' + h) }} à {{ formatHeure(h) }}
+            }
+          </button>
+        </fieldset>
+      }
+
+      @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+      }
+    </form>
+  }
+</main>

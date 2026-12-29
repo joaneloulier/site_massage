@@ -13,6 +13,13 @@ body {
     --accent-color: #e8e7fa;
     --shadow-color: #E8E8E8;
 }
+:root {
+  --rouille: #a65626;
+  --texte: #2f2a24;
+  --fond: #e6c07d;
+  --menu: #825b35;
+  --carte: #f5e3c2;
+}
 
 button.primary {
     padding: 10px;
