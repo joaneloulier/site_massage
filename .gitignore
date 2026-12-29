@@ -1,9 +1,10 @@
 # Backend (Maven)
 target/
 
-# Frontend (Node / Vite)
+# Frontend (Node / Vite / Angular)
 node_modules/
 dist/
+.angular/
 
 # Secrets
 .env
