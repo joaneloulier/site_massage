@@ -54,6 +54,19 @@ h1 {
     color: var(--rouille);
 }
 
+h2 {
+    margin: 0 0 0.75rem;
+    font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: normal;
+    line-height: 1.25;
+    color: var(--rouille);
+}
+
+a {
+    color: var(--texte);
+}
+
 img {
     max-width: 100%;
     display: block;
@@ -63,4 +76,13 @@ main {
     max-width: 44rem;
     margin: 0 auto;
     padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Contact */
+.contact section {
+    margin-bottom: 2.5rem;
+}
+
+.contact p {
+    margin: 0;
 }
