@@ -1,0 +1,26 @@
+/* L'une sous l'autre sur téléphone, côte à côte sur grand écran */
+.colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+/* Chaque prestation fait au moins 16rem, sinon elle passe à la ligne */
+article {
+  flex: 1 1 16rem;
+}
+
+article img {
+  margin-bottom: 1rem;
+}
+
+/* « Durée » et sa valeur sur la même ligne */
+.infos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+}
+
+.infos dt {
+  font-weight: bold;
+}
