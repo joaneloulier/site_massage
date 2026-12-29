@@ -1,1 +1,26 @@
-<p>prestations works!</p>
+<main class="prestations">
+  <h1>Prestations</h1>
+  @if (prestations.hasValue()) {
+    <div class="colonnes">
+      @for (prestation of prestations.value(); track prestation.id) {
+        <article>
+          <img [src]="photos[prestation.id]" alt="" />
+          <h2>{{ prestation.nom }}</h2>
+          <p>{{ prestation.description }}</p>
+          <dl class="infos">
+            <dt>Durée</dt>
+            <dd>{{ formatDuree(prestation.dureeMinutes) }}</dd>
+            <dt>Tarif</dt>
+            <dd>{{ formatPrix(prestation.prix) }}</dd>
+          </dl>
+        </article>
+      } @empty {
+        <p>Aucune prestation pour le moment.</p>
+      }
+    </div>
+  } @else if (prestations.error()) {
+    <p>Impossible de charger les prestations.</p>
+  } @else {
+    <p>Chargement…</p>
+  }
+</main>
