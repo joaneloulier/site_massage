@@ -15,6 +15,9 @@ dist/
 .idea/
 *.iml
 
+# VS Code (frontend-ng/ et frontend/ ont leurs propres règles)
+/.vscode/
+
 # Claude Code (réglages personnels)
 .claude/settings.local.json
 CLAUDE.local.md
