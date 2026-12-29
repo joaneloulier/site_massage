@@ -21,3 +21,46 @@ button.primary {
     color: white;
     border-radius: 8px;
 }
+
+/* Couleurs et styles de base de MG Massage, communs à toutes les pages */
+:root {
+    --rouille: #a65626;
+    --texte: #2f2a24;
+    --fond: #e6c07d;
+    --menu: #825b35;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fond);
+    color: var(--texte);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+
+p {
+    margin: 0 0 1.25rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    font-size: 2rem;
+    font-weight: normal;
+    line-height: 1.25;
+    color: var(--rouille);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+}
