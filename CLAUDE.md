@@ -10,13 +10,13 @@ Le périmètre et l'ordre des étapes sont dans `PLAN.md`. **Étape en cours : 4
 - Ne coder que l'étape en cours. Ne rien préparer pour les suivantes.
 - Choisir la solution la plus courte qui répond au besoin. Pas de classe, couche, option ou dépendance « au cas où ».
 - Demander avant d'ajouter une dépendance absente de la section Stack.
-- Avancer par petits changements, et expliquer en une ou deux phrases chaque notion nouvelle (annotation, hook…).
+- Avancer par petits changements, et expliquer en une ou deux phrases chaque notion nouvelle (annotation, signal…).
 - Ne jamais inventer un tarif, un horaire, une prestation ou un texte de présentation : écrire `TODO` et le signaler.
 
 ## Stack
 
 - **Backend** : Java 25, Spring Boot 4.2, Maven, Spring Data JPA, Validation
-- **Frontend** : React, TypeScript, Vite, React Router, Axios, CSS simple
+- **Frontend** : Angular 22, TypeScript, Angular Router, `HttpClient`, `FormsModule`, CSS simple
 - **Base de données** : PostgreSQL, lancée avec Docker
 
 Ajoutés seulement à leur étape : Spring Security (4), Spring Mail (5), Flyway (7).
@@ -27,14 +27,15 @@ Ajoutés seulement à leur étape : Spring Security (4), Spring Mail (5), Flyway
 docker compose up -d                      # PostgreSQL, depuis la racine
 cd backend && ./mvnw spring-boot:run      # API sur http://localhost:8080
 cd backend && ./mvnw test                 # tests
-cd frontend && npm install                # première fois
-cd frontend && npm run dev                # site sur http://localhost:5173
-cd frontend && npm run build              # vérifie les types et construit le site
+cd frontend-ng && npm install             # première fois
+cd frontend-ng && npm start               # site sur http://localhost:4200
+cd frontend-ng && npm run build           # vérifie les types et construit le site
+cd frontend-ng && npm test                # tests
 ```
 
 ## Architecture
 
-3-tier (React → API REST → PostgreSQL). Le backend est en couches : controller → service → repository.
+3-tier (Angular → API REST → PostgreSQL). Le backend est en couches : controller → service → repository.
 
 ```
 compose.yaml
@@ -46,14 +47,17 @@ backend/
     repository/    interfaces JpaRepository
     model/         entités JPA
     dto/           données reçues et renvoyées par l'API
-frontend/
-  vite.config.ts   proxy /api → http://localhost:8080
+frontend-ng/
+  proxy.conf.json  proxy /api → http://localhost:8080
+  public/          photos et icône
   src/
-    http.ts        instance Axios (baseURL '/api')
-    api/           un fichier d'appels par ressource
-    pages/         une page par route
-    components/    uniquement ce qui sert à plusieurs pages
-    App.tsx        routes
+    styles.css     couleurs et styles communs
+    app/
+      api/         un service d'appels par ressource
+      pages/       un dossier par page (ts, html, css)
+      menu/        menu commun à toutes les pages
+      format.ts    mise en forme des prix, durées et dates
+      app.routes.ts  routes
 ```
 
 ## Conventions backend
@@ -68,8 +72,10 @@ frontend/
 
 ## Conventions frontend
 
-- Composants fonctions, `useState` et `useEffect`. Pas de bibliothèque d'état ou de formulaire.
-- Les appels HTTP passent par `src/api/`, jamais directement dans un composant.
+- État des composants avec `signal` et `linkedSignal`. Pas de bibliothèque d'état.
+- Lecture avec `httpResource`, envoi avec `HttpClient`. Formulaires avec `FormsModule` (`ngModel`).
+- Templates avec `@if` et `@for`.
+- Les appels HTTP passent par `src/app/api/`, jamais directement dans un composant.
 - Pas de `any`.
 - Textes en français. Le site doit être utilisable sur téléphone.
 

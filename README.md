@@ -1,6 +1,6 @@
 # Site de réservation de massage
 Création d'un site de massage dans le cadre d'un projet scolaire.
-J'ai utilisé Springboot et React et ai fait un site en avec Claude et les skills 
+J'ai utilisé Springboot et Angular et ai fait un site en avec Claude et les skills 
 frontend-design et java-spring boot. Pour la base de données j'ai utilisé du Postgresql.
 
 Je me suis largement inspirée pour faire ce site du projet Annuaire Téléphonique :
@@ -24,12 +24,12 @@ Fonctionnalités prévues, en cours de développement :
 Toutes présentes dans PLAN.md.
 
 ## Stack utilisée 
-Pour le frontend : React, TypeScript, Vite, React Router, Axios.
+Pour le frontend : Angular 22, TypeScript.
 
 Pour le backend : Java 25, Spring Boot, Maven, Spring Data JPA, Validation.
 Base de données : PostgreSQL 18, lancée avec Docker.
 
-Architecture 3-tier: React -> API REST -> PostgreSQL. Le backend est décomposé en 
+Architecture 3-tier: Angular -> API REST -> PostgreSQL. Le backend est décomposé en 
 controller -> service -> repository.
 
 ## Installation
@@ -45,7 +45,7 @@ Dans `.env`, remplace `à-remplacer` par un mot de passe pour la base, sans guil
 Puis installe les dépendances du frontend :
  
 ```bash
-cd frontend
+cd frontend-ng
 npm install
 ```
  
@@ -73,9 +73,11 @@ Au démarrage, Hibernate crée les tables et `data.sql` insère les prestations.
 **3. Le frontend**, dans un autre terminal :
  
 ```bash
-cd frontend
-npm run dev
+cd frontend-ng
+npm start
 ```
+
+Le site est sur http://localhost:4200.
 
 ## Endpoints API
 Dans AdminController.java :
@@ -86,7 +88,7 @@ Dans PrestationController.java :
 - GET /api/prestations : Renvoie la liste des prestations
 
 Dans ReservationController.java :
-- POST /reservations : prend un DTO de la réservation envoyée par REACT et crée
+- POST /reservations : prend un DTO de la réservation envoyée par Angular et crée
   la réservation dans la db.
 - GET /api/creneaux?date=…&prestationId=… : créneaux libres d'une journée
 

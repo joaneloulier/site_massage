@@ -1,0 +1,29 @@
+.portrait {
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 10rem 10rem 0.5rem 0.5rem;
+}
+
+.signature {
+  font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--rouille);
+}
+
+/* Grand écran : la photo à côté du texte */
+@media (min-width: 52rem) {
+  .accueil {
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .portrait {
+    position: sticky;
+    top: 1.5rem;
+  }
+}

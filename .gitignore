@@ -1,9 +1,10 @@
 # Backend (Maven)
 target/
 
-# Frontend (Node / Vite)
+# Frontend (Node / Angular)
 node_modules/
 dist/
+.angular/
 
 # Secrets
 .env
@@ -13,6 +14,9 @@ dist/
 # IntelliJ
 .idea/
 *.iml
+
+# VS Code (frontend-ng/ a ses propres règles)
+/.vscode/
 
 # Claude Code (réglages personnels)
 .claude/settings.local.json
